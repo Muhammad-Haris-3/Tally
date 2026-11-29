@@ -121,3 +121,4 @@
 {"utc": "2026-11-28T11:52:43+00:00", "spi": "0 new workbook(s): []", "cpi": "no CPI release yet for 2026-10", "brokers": "9 new item(s), 0 article(s) saved", "nowcast": "checked"}
 {"utc": "2026-11-28T22:09:30+00:00", "spi": "0 new workbook(s): []", "cpi": "no CPI release yet for 2026-10", "brokers": "17 new item(s), 0 article(s) saved", "nowcast": "checked"}
 {"utc": "2026-11-29T12:01:45+00:00", "spi": "0 new workbook(s): []", "cpi": "no CPI release yet for 2026-10", "brokers": "15 new item(s), 1 article(s) saved", "nowcast": "checked"}
+{"utc": "2026-11-29T22:10:35+00:00", "spi": "0 new workbook(s): []", "cpi": "no CPI release yet for 2026-10", "brokers": "4 new item(s), 1 article(s) saved", "nowcast": "FAILED: KeyError: '2026-10'"}
