@@ -1,0 +1,36 @@
+{
+  "name": "Tally Light",
+  "dataColors": ["#13261F", "#E8833A", "#3B82F6", "#11804F", "#8B5CF6", "#E5484D", "#9AA8A1", "#F2C94C"],
+  "background": "#FFFFFF",
+  "foreground": "#13261F",
+  "tableAccent": "#11804F",
+  "good": "#11804F",
+  "neutral": "#E8833A",
+  "bad": "#E5484D",
+  "textClasses": {
+    "callout": { "fontFace": "Segoe UI Semibold", "fontSize": 20, "color": "#13261F" },
+    "title": { "fontFace": "Segoe UI Semibold", "fontSize": 12, "color": "#13261F" },
+    "header": { "fontFace": "Segoe UI Semibold", "fontSize": 11, "color": "#13261F" },
+    "label": { "fontFace": "Segoe UI", "fontSize": 9, "color": "#6B7C74" }
+  },
+  "visualStyles": {
+    "*": {
+      "*": {
+        "background": [{ "show": false }],
+        "border": [{ "show": false }],
+        "dropShadow": [{ "show": false }],
+        "visualHeader": [{ "show": false }],
+        "title": [{ "show": false }],
+        "categoryAxis": [{ "labelColor": { "solid": { "color": "#6B7C74" } }, "gridlineShow": false }],
+        "valueAxis": [{ "labelColor": { "solid": { "color": "#6B7C74" } }, "gridlineColor": { "solid": { "color": "#E9EEEB" } } }],
+        "legend": [{ "labelColor": { "solid": { "color": "#6B7C74" } } }]
+      }
+    },
+    "page": {
+      "*": {
+        "background": [{ "color": { "solid": { "color": "#F3F6F4" } }, "transparency": 0 }],
+        "outspace": [{ "color": { "solid": { "color": "#F3F6F4" } }, "transparency": 0 }]
+      }
+    }
+  }
+}

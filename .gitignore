@@ -3,3 +3,6 @@ __pycache__/
 data/cpi/_fetch.log
 data/brokers/_decoded.json
 data/brokers/_run.log
+
+# Power BI scratch exports
+powerbi/*.pdf

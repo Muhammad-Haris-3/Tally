@@ -21,6 +21,13 @@ The Ministry writes each forecast in the **last days of the month it
 forecasts**, with most of that month's weekly price data already in hand. The
 rule uses none of it.
 
+## Power BI dashboard
+
+A one-page scorecard of all 57 months, built from [`powerbi/prepare.py`](powerbi/prepare.py).
+Open [`powerbi/Tally Dashboard.pbix`](powerbi/) in the free Power BI Desktop to explore it.
+
+![Tally forecast scorecard](powerbi/tally-scorecard.png)
+
 ## Live, from October 2026
 
 Twice a day, a free GitHub Actions job ([`collect.yml`](.github/workflows/collect.yml))
