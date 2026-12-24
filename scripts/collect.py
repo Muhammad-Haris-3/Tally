@@ -76,7 +76,7 @@ def pbs_file(names):
     """First of `names` that PBS serves as a real PDF/DOCX, saved to data/live/cpi_files. -> (name, bytes)."""
     for name in names:
         try:
-            data = get(PBS + name)
+            data = fb.get(PBS + name, tries=1)  # most guesses are 404s; the next run retries a real outage
         except Exception:
             continue
         if data[:4] in (b"%PDF", b"PK\x03\x04"):
@@ -87,8 +87,26 @@ def pbs_file(names):
     return None, None
 
 
+def listed(kind, month):
+    """File names PBS's own pages link for this month. The guessed shapes come first because PBS
+    does not list every file; this catches a renamed one (October 2026 lost a dash, and the
+    November forecast with it)."""
+    names = []
+    for page in ("press-release", "price-statistics"):
+        try:
+            html = get(f"https://www.pbs.gov.pk/{page}/").decode("utf-8", "replace")
+        except Exception:
+            continue
+        for url in re.findall(r'href="\s*(' + re.escape(PBS) + r'[^"]+\.(?:pdf|docx))"', html):
+            name = url[len(PBS):]
+            if re.search(kind, name, re.I) and fc.month_of_name(url) == month and name not in names:
+                names.append(name)
+    return names
+
+
 def review_names(mon, y):
-    return [f"Monthly-Review-{mon}-{y}{s}{e}" for e in (".pdf", ".docx") for s in ("", "-1")]
+    return ([f"Monthly-Review-{mon}{d}{y}{s}{e}" for e in (".pdf", ".docx") for d in ("-", "") for s in ("", "-1")]
+            + listed("monthly.review", f"{y}-{fc.MON[mon[:3].lower()]:02d}"))
 
 
 def cpi():
@@ -100,8 +118,8 @@ def cpi():
     t = fc_shift(monthly[-1]["month"], 1)
     y, m = map(int, t.split("-"))
     mon = date(y, m, 1).strftime("%B")
-    name, data = pbs_file([f"Press-Release-{mon}-{y}{s}.pdf" for s in ("", "-1")] +
-                          [f"CPI-Press-Release-{mon}-{y}{s}.pdf" for s in ("", "-1")])
+    name, data = pbs_file([f"{p}Press-Release-{mon}{d}{y}{s}.pdf" for p in ("", "CPI-") for d in ("-", "") for s in ("", "-1")]
+                          + listed("press.release", t))
     kind, st = "press_release", {}
     if data:
         st = {(mo, r): v for mo, r, v in fc.parse_press(fc.text_of(data))[0]}
@@ -120,6 +138,11 @@ def cpi():
         msgs.append(f"CPI {t} appended from {name} (sha256 {hashlib.sha256(data).hexdigest()[:12]})")
     else:
         msgs.append(f"no CPI release yet for {t}" + (f" ({name} found but did not parse)" if name else ""))
+        # PBS publishes in the first days of the next month. Silence past the 12th means the collector
+        # is looking in the wrong place, and the month-end forecast cannot be made without this figure.
+        overdue = NOW.astimezone(PKT).date() - date.fromisoformat(fc_shift(t, 1) + "-01")
+        if overdue.days >= 12:
+            raise RuntimeError(msgs[-1] + f", {overdue.days} days after the month ended")
 
     # SPI change: the nowcast is fitted on every month up to t-1, so take any recent month still missing
     have = {r["month"] for r in csv.DictReader(open(ROOT / "data/cpi/spi_monthly.csv", encoding="utf-8"))}
